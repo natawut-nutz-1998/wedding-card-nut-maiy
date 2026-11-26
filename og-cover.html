@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1200">
+  <meta name="robots" content="noindex">
+  <title>OG Image Generator</title>
+  <!-- ใช้เรนเดอร์รูป preview สำหรับแชร์ในแชท (1200x630) โดยเปิดไฟล์นี้แล้ว capture หน้าจอ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Charmonman:wght@700&family=Cormorant+Garamond:wght@500;600&family=Sarabun:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 1200px; height: 630px; overflow: hidden; }
+    body {
+      font-family: 'Sarabun', sans-serif;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      background:
+        radial-gradient(60% 90% at 12% 8%, rgba(255,255,255,.95) 0%, transparent 55%),
+        radial-gradient(55% 80% at 92% 96%, rgba(246,223,225,.65) 0%, transparent 60%),
+        radial-gradient(50% 70% at 4% 96%, rgba(219,236,220,.9) 0%, transparent 60%),
+        linear-gradient(180deg, #F7FBF6 0%, #ECF4EB 100%);
+    }
+    .stage {
+      position: relative;
+      width: 560px; height: 560px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 6px;
+    }
+    .glow {
+      position: absolute; left: 50%; top: 48%;
+      width: 480px; height: 480px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 70%);
+    }
+    svg.arch { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px; font-weight: 600;
+      letter-spacing: 18px; text-indent: 18px;
+      text-transform: uppercase;
+      color: #6F9279;
+      margin-bottom: 14px;
+      position: relative; z-index: 1;
+    }
+    .names {
+      font-family: 'Charmonman', cursive;
+      font-weight: 700;
+      font-size: 108px;
+      line-height: 1.25;
+      color: #3E4A40;
+      display: flex; flex-direction: column;
+      align-items: center;
+      position: relative; z-index: 1;
+    }
+    .names .amp {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic; font-size: 64px;
+      color: #D98E96; line-height: 1;
+    }
+    .date {
+      margin-top: 26px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 27px; font-weight: 600;
+      letter-spacing: 6px; text-indent: 6px;
+      color: #3E4A40;
+      position: relative; z-index: 1;
+    }
+    .site {
+      position: absolute; bottom: 30px; left: 0; right: 0;
+      text-align: center;
+      font-size: 25px; font-weight: 300;
+      letter-spacing: 4px;
+      color: #6E7A6F;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="glow"></div>
+    <svg class="arch" viewBox="0 0 320 400" aria-hidden="true">
+      <defs>
+        <g id="sk-blossom">
+          <g fill="#F6CBD1">
+            <ellipse cx="0" cy="-7.2" rx="4.4" ry="6.4"/>
+            <ellipse cx="0" cy="-7.2" rx="4.4" ry="6.4" transform="rotate(72)"/>
+            <ellipse cx="0" cy="-7.2" rx="4.4" ry="6.4" transform="rotate(144)"/>
+            <ellipse cx="0" cy="-7.2" rx="4.4" ry="6.4" transform="rotate(216)"/>
+            <ellipse cx="0" cy="-7.2" rx="4.4" ry="6.4" transform="rotate(288)"/>
+          </g>
+          <circle r="2.2" fill="#D97F8D"/>
+          <g stroke="#D97F8D" stroke-width=".7" stroke-linecap="round">
+            <line x1="0" y1="-1" x2="0" y2="-4.4"/>
+            <line x1="0" y1="-1" x2="3.6" y2="-2.6"/>
+            <line x1="0" y1="-1" x2="-3.6" y2="-2.6"/>
+          </g>
+        </g>
+        <g id="sk-bud">
+          <ellipse rx="3.2" ry="4.4" fill="#F1B9C0"/>
+          <path d="M-3.2,0 Q0,-5.5 3.2,0" fill="none" stroke="#E39AA5" stroke-width=".8"/>
+          <line x1="0" y1="-4.4" x2="0" y2="-7" stroke="#B29A7E" stroke-width=".9" stroke-linecap="round"/>
+        </g>
+        <path id="sk-leaf" d="M0,0 Q7,-2.5 13,-10 Q4,-7 0,0 Z"/>
+      </defs>
+      <path d="M52,392 C52,190 88,88 160,88 C232,88 268,190 268,392" fill="none" stroke="#B29A7E" stroke-width="3" stroke-linecap="round"/>
+      <path d="M44,392 C44,240 76,120 150,96" fill="none" stroke="#B29A7E" stroke-width="1.5" stroke-linecap="round" opacity=".55"/>
+      <path d="M276,392 C276,240 244,120 170,96" fill="none" stroke="#B29A7E" stroke-width="1.5" stroke-linecap="round" opacity=".55"/>
+      <g fill="#9DBE9F">
+        <use href="#sk-leaf" transform="translate(64,300) rotate(-160)"/>
+        <use href="#sk-leaf" transform="translate(76,224) rotate(-150) scale(.9)"/>
+        <use href="#sk-leaf" transform="translate(90,150) rotate(-140) scale(.85)"/>
+        <use href="#sk-leaf" transform="translate(256,300) rotate(-20)"/>
+        <use href="#sk-leaf" transform="translate(244,224) rotate(-30) scale(.9)"/>
+        <use href="#sk-leaf" transform="translate(230,150) rotate(-40) scale(.85)"/>
+        <use href="#sk-leaf" transform="translate(128,104) rotate(-115) scale(.8)"/>
+        <use href="#sk-leaf" transform="translate(192,104) rotate(-65) scale(.8)"/>
+      </g>
+      <use href="#sk-blossom" transform="translate(160,88) scale(1.15)"/>
+      <use href="#sk-blossom" transform="translate(134,93) scale(.85)"/>
+      <use href="#sk-blossom" transform="translate(186,93) scale(.9)"/>
+      <use href="#sk-blossom" transform="translate(148,79) scale(.6)"/>
+      <use href="#sk-blossom" transform="translate(172,79) scale(.6)"/>
+      <use href="#sk-blossom" transform="translate(62,384)"/>
+      <use href="#sk-blossom" transform="translate(84,368) scale(.8)"/>
+      <use href="#sk-blossom" transform="translate(46,360) scale(.7)"/>
+      <use href="#sk-blossom" transform="translate(258,384)"/>
+      <use href="#sk-blossom" transform="translate(236,368) scale(.8)"/>
+      <use href="#sk-blossom" transform="translate(274,360) scale(.7)"/>
+      <use href="#sk-blossom" transform="translate(79,170) scale(.65)"/>
+      <use href="#sk-blossom" transform="translate(241,170) scale(.65)"/>
+      <use href="#sk-blossom" transform="translate(100,132) scale(.6)"/>
+      <use href="#sk-blossom" transform="translate(220,132) scale(.6)"/>
+      <use href="#sk-bud" transform="translate(70,350) rotate(-15)"/>
+      <use href="#sk-bud" transform="translate(250,350) rotate(15)"/>
+      <use href="#sk-bud" transform="translate(92,196) rotate(-30)"/>
+      <use href="#sk-bud" transform="translate(228,196) rotate(30)"/>
+    </svg>
+    <p class="eyebrow">The Wedding Of</p>
+    <h1 class="names"><span>นัท</span><span class="amp">&amp;</span><span>เหมย</span></h1>
+    <p class="date">14 . 01 . 2029</p>
+  </div>
+  <p class="site">ขอเชิญร่วมเป็นสักขีพยานในพิธีมงคลสมรส</p>
+</body>
+</html>
