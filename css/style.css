@@ -1,0 +1,692 @@
+/* ═══════════════════════════════════════════════════════
+   การ์ดแต่งงานออนไลน์ — ธีม Garden Ivory
+   โทนสี: งาช้าง × ทองเก่า × เขียวเซจ × ชมพูบลัช
+   ═══════════════════════════════════════════════════════ */
+
+:root {
+  --ivory:      #F5F9F4;   /* ขาวมินต์ */
+  --cream:      #E9F2E8;   /* เขียวพาสเทลอ่อน */
+  --paper:      #FCFDFB;
+  --gold:       #6F9279;   /* แอคเซนต์หลัก: เขียวเซจ */
+  --gold-soft:  #A8C5AD;
+  --gold-pale:  #DAE8DB;
+  --sage:       #7FA384;
+  --sage-deep:  #4E6E58;
+  --rose:       #E8A9B0;   /* ซากุระ */
+  --rose-soft:  #F6DFE1;
+  --rose-deep:  #D98E96;
+  --ink:        #3E4A40;
+  --ink-soft:   #6E7A6F;
+
+  --font-th-hand: 'Charmonman', cursive;
+  --font-th-body: 'Sarabun', sans-serif;
+  --font-en-disp: 'Cormorant Garamond', serif;
+
+  --shadow-soft: 0 10px 40px rgba(107, 123, 101, .12);
+  --shadow-card: 0 6px 24px rgba(76, 69, 58, .08);
+  --radius: 14px;
+  --content-w: 680px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-th-body);
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 600px at 50% -200px, #fff 0%, transparent 60%),
+    var(--ivory);
+  font-weight: 400;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ลายดอกไม้จางๆ ทั้งหน้า */
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%237FA384' stroke-width='1' stroke-linecap='round' opacity='0.10'%3E%3Cpath d='M30 26 q8 12 0 24 q-8-12 0-24'/%3E%3Cpath d='M104 96 q7 10 0 20 q-7-10 0-20'/%3E%3Cpath d='M118 34 q6 9 0 18 q-6-9 0-18'/%3E%3Cpath d='M22 108 q6 9 0 18 q-6-9 0-18'/%3E%3C/g%3E%3Cg fill='%23E8A9B0' opacity='0.09'%3E%3Ccircle cx='72' cy='66' r='2.5'/%3E%3Ccircle cx='10' cy='70' r='2'/%3E%3Ccircle cx='132' cy='12' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+::selection { background: var(--rose-soft); color: var(--ink); }
+
+img { max-width: 100%; display: block; }
+
+/* ═══════════ หน้าปก ═══════════ */
+#cover {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center;
+  background:
+    radial-gradient(90% 60% at 20% 6%, rgba(255,255,255,.95) 0%, transparent 55%),
+    radial-gradient(75% 55% at 90% 96%, rgba(246,223,225,.6) 0%, transparent 62%),
+    radial-gradient(65% 50% at 6% 94%, rgba(219,236,220,.85) 0%, transparent 62%),
+    linear-gradient(180deg, #F7FBF6 0%, #ECF4EB 100%);
+  transition: opacity 1s ease, visibility 1s;
+  padding: 24px;
+  overflow: hidden;
+}
+#cover.open { opacity: 0; visibility: hidden; }
+
+.cover-inner {
+  text-align: center;
+  display: flex; flex-direction: column;
+  align-items: center;
+  max-height: 100%;
+}
+
+.cover-art {
+  position: relative;
+  width: min(360px, 84vw, 60vh);
+  aspect-ratio: 320 / 400;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 4px;
+}
+
+/* แสงเบาๆ หลังชื่อ */
+.cover-art::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: 46%;
+  width: 78%; aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 70%);
+  pointer-events: none;
+}
+
+.cover-arch {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  transform-origin: 50% 100%;
+  animation: archSway 8s ease-in-out infinite alternate;
+}
+@keyframes archSway {
+  from { transform: rotate(-.5deg); }
+  to   { transform: rotate(.5deg); }
+}
+
+.cover-eyebrow {
+  font-family: var(--font-en-disp);
+  font-size: .82rem;
+  letter-spacing: .45em;
+  text-indent: .45em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.cover-names {
+  font-family: var(--font-th-hand);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 7.5vw, 2.4rem);
+  color: var(--ink);
+  line-height: 1.35;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 2px;
+  position: relative; z-index: 1;
+}
+.cover-names .amp { font-family: var(--font-en-disp); font-style: italic; color: var(--rose-deep); font-size: .72em; padding: 2px 0; }
+
+.cover-date {
+  font-family: var(--font-en-disp);
+  font-size: 1.05rem;
+  letter-spacing: .22em;
+  color: var(--ink-soft);
+  margin-top: 10px;
+}
+
+#open-card {
+  margin-top: 30px;
+  flex: none;
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-th-body);
+  font-size: .95rem; font-weight: 500;
+  color: #fff;
+  background: var(--sage-deep);
+  border: 1px solid var(--sage-deep);
+  border-radius: 999px;
+  padding: 12px 26px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(78, 110, 88, .28);
+  animation: breathe 2.6s ease-in-out infinite;
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+#open-card:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(78, 110, 88, .38); background: #43604F; }
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+}
+
+/* ═══════════ กลีบดอกไม้ ═══════════ */
+#petals {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 110;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+#petals.on { opacity: 1; }
+
+/* ═══════════ โครงหน้าการ์ด ═══════════ */
+#card {
+  position: relative;
+  z-index: 1;
+  max-width: var(--content-w);
+  margin: 0 auto;
+  padding: 0 22px 40px;
+  opacity: 0;
+  transition: opacity .9s ease;
+}
+#card.visible { opacity: 1; }
+
+.section { padding: 52px 0 8px; }
+
+.section-title {
+  font-family: var(--font-th-body);
+  font-weight: 500;
+  font-size: 1.35rem;
+  letter-spacing: .06em;
+  text-align: center;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.section-title::after {
+  content: "";
+  display: block;
+  width: 44px; height: 1px;
+  margin: 14px auto 30px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.section-label {
+  text-align: center;
+  font-family: var(--font-en-disp);
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  font-size: .8rem;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+
+/* ─────────── Hero ─────────── */
+.hero {
+  text-align: center;
+  padding: 68px 0 10px;
+}
+.hero .divider { width: min(240px, 60vw); margin: 0 auto 26px; display: block; }
+
+.eyebrow {
+  font-family: var(--font-en-disp);
+  font-size: .85rem;
+  letter-spacing: .5em;
+  text-indent: .5em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.hero-names {
+  font-family: var(--font-th-hand);
+  font-weight: 400;
+  font-size: clamp(2rem, 9vw, 3rem);
+  line-height: 1.45;
+  color: var(--ink);
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.hero-names .amp {
+  font-family: var(--font-en-disp);
+  font-style: italic;
+  font-size: .78em;
+  color: var(--rose-deep);
+}
+
+.hero-date {
+  margin-top: 22px;
+  font-family: var(--font-th-body);
+  font-weight: 500;
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+.hero-date::before, .hero-date::after {
+  content: "❀";
+  font-size: .7em;
+  color: var(--rose);
+  margin: 0 10px;
+  vertical-align: middle;
+}
+
+.hero-intro {
+  margin: 18px auto 0;
+  max-width: 34ch;
+  font-weight: 300;
+  font-size: .98rem;
+  color: var(--ink-soft);
+}
+
+/* ─────────── Countdown ─────────── */
+.countdown-section { text-align: center; }
+
+.countdown {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: clamp(8px, 3vw, 18px);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.cd-cell {
+  display: flex; flex-direction: column;
+  min-width: clamp(62px, 18vw, 84px);
+  padding: 16px 8px 12px;
+  background: var(--paper);
+  border: 1px solid var(--gold-pale);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+.cd-cell::after {
+  content: "";
+  position: absolute; inset: 5px;
+  border: 1px solid var(--gold-pale);
+  border-radius: calc(var(--radius) - 4px);
+  pointer-events: none;
+}
+.cd-num {
+  font-family: var(--font-en-disp);
+  font-weight: 600;
+  font-size: clamp(1.7rem, 7vw, 2.4rem);
+  line-height: 1.1;
+  color: var(--sage-deep);
+  font-variant-numeric: tabular-nums;
+}
+.cd-unit {
+  margin-top: 4px;
+  font-size: .72rem;
+  letter-spacing: .18em;
+  text-indent: .18em;
+  color: var(--ink-soft);
+}
+.cd-sep {
+  font-family: var(--font-en-disp);
+  font-size: 1.6rem;
+  color: var(--gold);
+  line-height: 2.4;
+  align-self: center;
+}
+
+/* ─────────── ข้อมูลงาน ─────────── */
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 18px;
+}
+.event-card {
+  background: var(--paper);
+  border: 1px solid var(--gold-pale);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 30px 24px 26px;
+  text-align: center;
+  position: relative;
+}
+.event-card::before {
+  content: "";
+  position: absolute; inset: 7px;
+  border: 1px solid var(--gold-pale);
+  border-radius: calc(var(--radius) - 5px);
+  pointer-events: none;
+}
+.event-icon {
+  width: 52px; height: 52px;
+  margin: 0 auto 14px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 1px solid var(--gold-pale);
+  color: var(--gold);
+}
+.event-title {
+  font-weight: 600;
+  font-size: 1.02rem;
+  color: var(--sage-deep);
+  margin-bottom: 4px;
+}
+.event-time {
+  font-family: var(--font-en-disp);
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: var(--ink);
+  margin: 6px 0 4px;
+}
+.event-place { font-size: .95rem; font-weight: 500; }
+.event-detail {
+  font-size: .88rem;
+  font-weight: 300;
+  color: var(--ink-soft);
+  margin-top: 4px;
+}
+.map-link {
+  display: inline-flex; align-items: center; gap: 7px;
+  margin-top: 14px;
+  font-size: .86rem;
+  font-weight: 500;
+  color: var(--gold);
+  text-decoration: none;
+  border: 1px solid var(--gold-soft);
+  border-radius: 999px;
+  padding: 7px 16px;
+  transition: background .25s, color .25s;
+}
+.map-link:hover { background: var(--sage-deep); border-color: var(--sage-deep); color: #fff; }
+
+/* ─────────── กำหนดการ ─────────── */
+.timeline {
+  list-style: none;
+  max-width: 420px;
+  margin: 0 auto;
+  position: relative;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 31px; top: 12px; bottom: 12px;
+  width: 1px;
+  background: linear-gradient(180deg, var(--gold-soft), var(--gold-pale));
+}
+.timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 18px;
+  padding: 13px 0;
+}
+.tl-time {
+  font-family: var(--font-en-disp);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--sage-deep);
+  text-align: right;
+  line-height: 1.9;
+}
+.tl-body { padding-top: 3px; }
+.tl-title { font-weight: 500; font-size: .98rem; }
+.tl-desc { font-size: .86rem; font-weight: 300; color: var(--ink-soft); }
+.tl-dot {
+  position: absolute;
+  left: 27px; top: 22px;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--gold);
+  z-index: 1;
+}
+
+/* ─────────── บ่าวสาว ─────────── */
+.couple-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 20px;
+}
+.person-card {
+  text-align: center;
+  background: var(--paper);
+  border: 1px solid var(--gold-pale);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 26px 20px;
+}
+.person-photo {
+  width: 168px; height: 168px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--gold-soft);
+  box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px var(--gold-pale), var(--shadow-card);
+  background: linear-gradient(160deg, var(--cream), var(--rose-soft));
+  background-size: 200% 200%;
+  position: relative;
+}
+.person-photo img { width: 100%; height: 100%; object-fit: cover; }
+.person-photo::after { /* รองรับกรณีไม่มีรูป */
+  content: "หมายเหตุ: ใส่รูปที่ js/config.js";
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .62rem; font-weight: 300;
+  color: var(--ink-soft);
+  text-align: center;
+  padding: 12px;
+}
+.person-photo.has-img::after { content: none; }
+.person-name {
+  font-family: var(--font-th-hand);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+.person-detail {
+  margin-top: 6px;
+  font-size: .87rem;
+  font-weight: 300;
+  color: var(--ink-soft);
+}
+
+/* ─────────── อัลบั้ม ─────────── */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.gallery .g-item:first-child { grid-column: 1 / -1; }
+.g-item {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--gold-pale);
+  box-shadow: var(--shadow-card);
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(150deg, var(--cream), var(--rose-soft));
+  background-size: 200% 200%;
+}
+.g-item:first-child { aspect-ratio: 16 / 10; }
+.g-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.g-item:hover img { transform: scale(1.04); }
+.g-item::after {
+  content: "ใส่รูปความทรงจำที่ js/config.js";
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .68rem; font-weight: 300;
+  color: var(--ink-soft);
+  text-align: center;
+  padding: 10px;
+}
+.g-item.has-img::after { content: none; }
+
+/* ─────────── ซองของขวัญ ─────────── */
+.gift-section { text-align: center; }
+.gift-note {
+  max-width: 40ch;
+  margin: 0 auto 26px;
+  font-weight: 300;
+  font-size: .95rem;
+  color: var(--ink-soft);
+}
+.bank-list {
+  display: grid;
+  gap: 14px;
+  max-width: 420px;
+  margin: 0 auto;
+  text-align: left;
+}
+.bank-card {
+  background: var(--paper);
+  border: 1px solid var(--gold-pale);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.bank-logo {
+  flex: none;
+  width: 46px; height: 46px;
+  border-radius: 10px;
+  display: grid; place-items: center;
+  color: #fff;
+  font-weight: 600;
+  font-size: .95rem;
+  letter-spacing: .02em;
+}
+.bank-info { flex: 1; min-width: 0; }
+.bank-name { font-weight: 600; font-size: .92rem; }
+.bank-no {
+  font-family: var(--font-en-disp);
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: .08em;
+  color: var(--sage-deep);
+}
+.bank-owner { font-size: .8rem; font-weight: 300; color: var(--ink-soft); }
+.copy-btn {
+  flex: none;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-soft);
+  background: var(--cream);
+  color: var(--gold);
+  cursor: pointer;
+  display: grid; place-items: center;
+  transition: background .25s, color .25s, transform .15s;
+}
+.copy-btn:hover { background: var(--sage-deep); border-color: var(--sage-deep); color: #fff; }
+.copy-btn:active { transform: scale(.92); }
+
+/* ─────────── RSVP ─────────── */
+.rsvp-section { text-align: center; }
+.rsvp-note {
+  max-width: 42ch;
+  margin: 0 auto 28px;
+  font-weight: 300;
+  font-size: .95rem;
+  color: var(--ink-soft);
+}
+.rsvp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-th-body);
+  font-size: .92rem;
+  font-weight: 500;
+  padding: 13px 24px;
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease, background .25s, color .25s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft); }
+.btn:active { transform: translateY(0); }
+.btn-outline {
+  border: 1px solid var(--sage);
+  color: var(--sage-deep);
+  background: var(--paper);
+}
+.btn-outline:hover { background: var(--sage); color: #fff; }
+.btn-solid {
+  border: 1px solid var(--sage-deep);
+  background: var(--sage-deep);
+  color: #fff;
+}
+.btn-solid:hover { background: #43604F; border-color: #43604F; }
+
+/* ─────────── ท้ายการ์ด ─────────── */
+.footer {
+  text-align: center;
+  padding: 56px 0 30px;
+}
+.footer .divider { width: min(240px, 60vw); margin: 0 auto 24px; display: block; }
+.footer-thanks {
+  font-family: var(--font-th-hand);
+  font-size: 1.3rem;
+  color: var(--ink);
+  line-height: 1.8;
+}
+.footer-names {
+  margin-top: 10px;
+  font-family: var(--font-en-disp);
+  font-style: italic;
+  font-size: 1rem;
+  letter-spacing: .12em;
+  color: var(--gold);
+}
+
+/* ─────────── ปุ่มเพลง ─────────── */
+#music-toggle {
+  position: fixed;
+  right: 18px; bottom: 18px;
+  z-index: 60;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-soft);
+  background: var(--paper);
+  color: var(--gold);
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  display: grid; place-items: center;
+  transition: transform .2s;
+}
+#music-toggle:hover { transform: scale(1.06); }
+#music-toggle.playing .ic-off { display: none; }
+#music-toggle:not(.playing) .ic-on { display: none; }
+#music-toggle.playing { animation: spin 5s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ─────────── Toast ─────────── */
+#toast {
+  position: fixed;
+  left: 50%; bottom: 30px;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--sage-deep);
+  color: #fff;
+  font-size: .9rem;
+  padding: 11px 24px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-soft);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease, transform .35s ease;
+  z-index: 70;
+  max-width: 86vw;
+  text-align: center;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ─────────── Reveal on scroll ─────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity .9s cubic-bezier(.2,.65,.3,1), transform .9s cubic-bezier(.2,.65,.3,1);
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* ─────────── จอใหญ่เล็กน้อย ─────────── */
+@media (max-width: 400px) {
+  .cd-sep { display: none; }
+  .countdown { gap: 8px; }
+}
